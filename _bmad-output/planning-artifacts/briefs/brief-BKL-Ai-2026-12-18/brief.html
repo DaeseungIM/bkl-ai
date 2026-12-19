@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>수입통관 데이터 분석 대시보드 · 제품 브리프 v0.1</title>
+<style>
+:root{--ink:#172e3b;--muted:#566876;--line:#dce4e8;--accent:#086b63;--paper:#fff;--bg:#f3f5f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,summary:focus-visible,.table-wrap:focus-visible{outline:3px solid #c47a14;outline-offset:4px}
+.skip{position:absolute;left:16px;top:-100px;background:#fff;padding:12px;z-index:5}.skip:focus{top:10px}
+.layout{max-width:1340px;margin:auto;padding:40px 32px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:38px}.rail{position:sticky;top:35px;align-self:start}.brand{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--accent)}.rail-title{font-size:20px;font-weight:700;margin:8px 0 24px}.nav a{display:flex;gap:12px;color:var(--muted);text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}.nav a:hover{color:var(--accent)}.nav span{font-size:11px;color:#71818b;font-variant-numeric:tabular-nums}
+.meta{font-size:12px;color:var(--muted);margin-top:24px}.print{margin-top:18px;border:1px solid #b4c5cc;border-radius:8px;padding:9px 14px;background:white;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+main{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;box-shadow:0 10px 30px #172e3b06}.hero{padding:48px 52px 36px;border-top:6px solid var(--accent);background:linear-gradient(120deg,#edf6f3,#fff 75%)}.eyebrow{font-size:12px;letter-spacing:1.4px;color:var(--accent);font-weight:700}.draft{display:inline-block;margin-left:12px;background:#fff1d9;color:#805411;border:1px solid #ebd5ac;border-radius:100px;padding:2px 10px;letter-spacing:0}h1{font-size:clamp(27px,3vw,38px);line-height:1.45;letter-spacing:-1.3px;margin:20px 0 12px}.subtitle{color:var(--muted);font-size:15px;margin:0}.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12px;color:var(--muted);margin-top:24px}
+.content{padding:8px 52px 42px}h2{font-size:22px;line-height:1.5;letter-spacing:-.5px;margin:44px 0 20px;border-top:1px solid var(--line);padding-top:28px}h3{font-size:18px;margin:30px 0 14px}p{margin:16px 0}strong{font-weight:700}ul,ol{padding-left:24px;margin:16px 0}li{padding-left:5px;margin:12px 0}li::marker{color:var(--accent);font-weight:700}
+.notice{background:#f3f7f8;border-left:3px solid #648c98;padding:18px 20px;margin-top:24px;font-size:13px;color:#425864;line-height:1.9}.badge{display:inline-block;font-size:12px;line-height:1.6;border-radius:4px;padding:1px 5px;white-space:nowrap}.proposal{color:#315f91;background:#edf3fb}.open{color:#8a5816;background:#fff1d9}code{font:13px/1.6 Consolas,monospace;background:#eff3f5;padding:2px 5px;border-radius:4px;color:#36505f}
+.table-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.8}th{background:#edf4f3;color:#21473f;text-align:left;font-size:13px}th,td{padding:15px 17px;vertical-align:top;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}th:first-child,td:first-child{width:26%;min-width:145px}tbody tr:nth-child(even){background:#fafcfc}
+.appendix{margin-top:42px;border:1px solid var(--line);border-radius:10px;background:#fafcfc}.appendix>summary{padding:22px 24px;font-size:18px;font-weight:700;cursor:pointer;color:var(--accent)}.appendix-content{padding:0 24px 24px;font-size:14px}.appendix h2{font-size:19px}.appendix h3{font-size:16px}.appendix table{font-size:12px;min-width:650px}.foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;margin-top:36px}
+@media(max-width:1000px){.layout{grid-template-columns:190px minmax(0,1fr);gap:24px;padding:24px 20px}.hero{padding:32px}.content{padding:8px 32px 32px}}
+@media(max-width:760px){.layout{display:block;padding:16px 12px 40px}.rail{position:static;padding:8px 8px 22px}.rail-title{margin-bottom:12px}.nav{display:none}.meta{display:none}.print{margin-top:0}.hero{padding:28px 22px}.content{padding:0 22px 28px}h2{font-size:20px;margin-top:32px}body{font-size:15px}th,td{padding:12px}.appendix-content{padding:0 14px 20px}}
+@media print{@page{size:A4;margin:17mm 15mm}body{background:#fff;color:#000;font-size:10pt;line-height:1.7}.layout{display:block;padding:0;max-width:none}.rail,.skip{display:none}main{border:0;border-radius:0;box-shadow:none;overflow:visible}.hero{padding:0 0 18px;background:none;border-top:3px solid #086b63}.content{padding:0}h1{font-size:23pt}h2{font-size:14pt;margin:24px 0 12px;padding-top:14px;break-after:avoid}h3{break-after:avoid}li,tr,.notice{break-inside:avoid}.table-wrap{overflow:visible}table{font-size:9pt}thead{display:table-header-group}th,td{padding:8px}a{color:inherit}.appendix{break-before:page;border:0;background:#fff}.appendix>summary{padding:8px 0}.appendix-content{padding:0}.appendix table{min-width:0;font-size:8pt}.foot{font-size:8pt}}
+</style></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="layout"><aside class="rail"><div class="brand">BKL-Ai / BMAD</div><div class="rail-title">제품 브리프</div><nav class="nav" aria-label="문서 목차"><a href="#brief-1"><span>01</span>제품의 목적과 해결할 문제</a><a href="#brief-2"><span>02</span>사용자와 이용 방식</a><a href="#brief-3"><span>03</span>첫 버전의 제공 가치와 범위</a><a href="#brief-4"><span>04</span>통계가 지켜야 할 업무 기준</a><a href="#brief-5"><span>05</span>성공을 확인하는 방법</a><a href="#brief-6"><span>06</span>확장 방향과 다음 결정</a><a href="#appendix"><span>＋</span>자료 근거와 후속 검토</a></nav><div class="meta">문서 버전 v0.1<br>작성·수정 2026.12.18<br>상태: 검토용 초안</div><button class="print" type="button" onclick="window.print()">인쇄 / PDF 저장</button></aside>
+<main id="main"><header class="hero"><div class="eyebrow">PRODUCT BRIEF <span class="draft">검토용 초안 v0.1</span></div><h1>수입통관 데이터 분석<br>대시보드</h1><p class="subtitle">관세사별 엑셀을 공통 기준으로 연결하고, 신고·품목 단위를 구분해 분석합니다.</p><div class="hero-meta"><span>첫 사용자 DaePal</span><span>범위 단일 엑셀 분석</span><span>BMAD 분석 단계</span></div></header>
+<article class="content"><aside class="notice">검토용 초안 v0.1 · 사용자 확인 전. ‘확정’은 대화에서 확인한 요구, <span class="badge proposal">[제안]</span>은 작성자의 권고, <span class="badge open">[미결]</span>은 추가 결정이 필요한 사항이다. 기존 위키의 설계안은 이번 제품의 승인사항으로 간주하지 않는다.</aside>
+<h2 id="brief-1">제품의 목적과 해결할 문제</h2>
+<p>수입통관 엑셀의 항목을 표준화하고, 신고·품목 단위를 구분해 수입현황을 집계하는 대시보드 SaaS를 만든다. DaePal이 먼저 실제 업무에 사용해 정확성과 편의성을 확인하고, 이후 팀원에게 공유한다. 초기 분석 대상은 엑셀 한 개이며, 사용자가 여러 항목을 선택해 교차 집계를 만들 수 있어야 한다.</p>
+<p>관세사마다 열 순서와 항목명이 다르므로, 같은 의미의 자료를 일관된 기준으로 연결해야 한다. 신고 한 건이 여러 란·규격 행으로 펼쳐져 있어 행 수를 신고 건수로 세거나 전체 과세가격을 행마다 합산하면 잘못된 통계를 만들 수 있다. 현재 업무의 소요시간과 오류 빈도는 아직 측정하지 않았다.</p>
+<p>사용자가 얻을 결과는 ‘선택한 기간에 유상·무상 수입이 각각 몇 건이고 얼마인지’, ‘어떤 판매자와 HS에 수입이 집중되는지’를 확인하고, 필요할 때 분석 기준을 조합해 같은 자료를 다른 관점으로 살펴보는 것이다.</p>
+<p>이 제품의 현재 강점은 보유한 통관 샘플·관세사 항목 비교표·표준화 마스터를 활용해 업무 의미에 맞는 통계를 설계할 수 있다는 점이다. 시장 우위나 자동 매핑 정확도는 아직 검증하지 않았다.</p>
+<h2 id="brief-2">사용자와 이용 방식</h2>
+<ul>
+<li><strong>첫 사용자 — DaePal:</strong> 엑셀을 제공하고 통계 결과를 업무상 기준값과 비교한다. 초기 범위와 집계 규칙의 확인 주체다.</li>
+<li><strong>후속 사용자 — 같은 팀의 팀원:</strong> 검증된 분석을 함께 활용한다. <span class="badge open">[미결]</span> 같은 화면·파일을 각자 사용하는지, 중앙에 저장된 데이터를 함께 조회하는지와 편집 권한은 정하지 않았다.</li>
+<li><span class="badge proposal">[제안]</span> PC 브라우저를 우선 대상으로 한다. 상업용 고객군·가격·과금 방식은 내부 검증 후 결정한다.</li>
+</ul>
+<h2 id="brief-3">첫 버전의 제공 가치와 범위</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="기능 표"><table><thead><tr>
+<th scope="col">기능</th>
+<th scope="col">제공할 결과</th>
+</tr></thead><tbody>
+<tr><td>엑셀 입력과 항목 연결</td><td>관세사별로 다른 열 이름·순서를 공통 항목에 대응시킨다. <span class="badge proposal">[제안]</span> 불명확한 연결은 사용자가 확인한다.</td></tr>
+<tr><td>연도별 유상·무상 현황</td><td>수입신고번호 기준 건수와 신고 전체 과세가격의 USD·KRW 합계를 보여 준다.</td></tr>
+<tr><td>판매자별 수입현황</td><td>송품장상 Seller인 무역거래처 기준으로 신고 건수와 금액을 집계한다.</td></tr>
+<tr><td>HS별 수입현황</td><td>HS 기준 신고 건수와 란별 과세가격을 집계한다. <span class="badge proposal">[제안]</span> 규격 거래금액은 별도 지표로 구분한다.</td></tr>
+<tr><td>선택 항목별 복합 통계</td><td>한 자료 안에서 연도·유무상·판매자·HS 등을 선택해 교차 집계한다. <span class="badge open">[미결]</span> 선택 가능한 항목 범위와 저장·출력 기능은 PRD에서 정한다.</td></tr>
+</tbody></table></div>
+<p>초기에는 한 자료 내부의 그룹화·필터·집계를 구현한다. 서로 다른 파일 사이의 임의 조인은 초기 범위에 포함하지 않는다. 관세사별 양식 지원과 여러 파일의 동시 병합은 구분하며, 동시 병합은 후속 범위로 제안한다.</p>
+<h2 id="brief-4">통계가 지켜야 할 업무 기준</h2>
+<ol>
+<li><strong>건수 — 확정:</strong> 기본 수입건수는 수입신고번호의 중복을 제거해 센다. HS별 신고 건수는 해당 HS를 포함한 신고의 수이며, 여러 HS에 걸친 신고 때문에 HS별 건수의 합이 전체 건수와 다를 수 있다.</li>
+<li><strong>유상·무상 — 확정:</strong> 결제방법 코드 <code>GN</code>은 무상, 그 외 결제방법 코드는 유상이다. <span class="badge proposal">[제안]</span> 공백·판독 불가 값은 ‘확인 필요’로 표시하며, 금액 0으로 무상 여부를 추정하지 않는다.</li>
+<li><strong>판매자 — 확정:</strong> ‘해외공급자별’이라는 업무 요구는 무역거래처(Seller) 기준이다. B/L상 Shipper와 자동으로 합치지 않는다. <span class="badge proposal">[제안]</span> 원본 상호를 보존하고 정제·동일업체 연결은 확인 가능한 규칙으로 관리한다.</li>
+<li><strong>금액 — 제안:</strong> 신고 총과세가격과 란별 과세가격, 규격별 거래금액을 구분한다. 원본 신고 총액을 보존하고, 란 합계와 차이가 나면 검증 대상으로 표시한다. 관세사별 총액 반복·첫 행 기재 방식은 실제 자료로 검증한 뒤 추출 규칙을 확정한다.</li>
+<li><strong>기간 — 미결:</strong> 연도 기준을 신고일과 수리일 중에서 정해야 한다. 샘플의 <code>신고연도</code> 이상값을 그대로 통계에 쓰지 않는다.</li>
+</ol>
+<h2 id="brief-5">성공을 확인하는 방법</h2>
+<p>다음은 <span class="badge proposal">[제안]</span>하는 내부 검증 기준이며, 아직 달성한 결과가 아니다.</p>
+<ul>
+<li>합의한 검증 표본에서 신고 건수·유무상 분류·신고 총액이 사용자 확인 기준값과 일치한다. 금액 반올림 허용오차는 지표별로 사전에 정한다.</li>
+<li>신고·란·규격이 여러 행에 걸친 사례와 총액이 한 행에만 있는 사례에서도 중복 집계가 발생하지 않는다. 미매핑·결측·충돌은 결과에서 확인할 수 있다.</li>
+<li>DaePal이 기본 분석 3종과 선택 항목 교차 집계 1종을 수행하고, 결과를 업무에 사용할 수 있다고 확인한다.</li>
+<li>기존 엑셀 작업과 같은 분석의 소요시간을 비교한다. 절감 목표, 지원 행 수·파일 크기, 응답시간 목표는 실제 표본 측정 후 정한다.</li>
+</ul>
+<h2 id="brief-6">확장 방향과 다음 결정</h2>
+<p>내부에서 집계 기준을 검증한 뒤 팀 공유 방식을 확정하고, 필요하면 중앙 저장·접근 권한을 갖춘 SaaS로 확장한다. 관세조사 리스크 진단, 동일모델 비교, 수출·외환 대사, 법령·사례 연결, OCR, AI 질의와 상업 과금은 후속 후보이며 초기 구현 약속이 아니다.</p>
+<p>다음으로 <strong>기간 기준 날짜</strong>, <strong>팀 공유의 의미</strong>, <strong>초기 복합 집계의 자유도</strong>를 확인한다. 자료 근거, 검증 한계와 기술 후보는 <a href="#appendix">부록</a>에 정리한다. 이 브리프 검토 후 BMAD PRD에서 상세 요구와 수용 기준을 구체화한다.</p>
+<details class="appendix" id="appendix"><summary>자료 근거와 후속 검토 · 부록 펼치기</summary><div class="appendix-content"><p>이 문서는 브리프의 자료 출처·도메인 세부사항·보류 범위를 보존한다. 사용자 결정과 변경 이력의 정본은 같은 폴더의 <code>.memlog.md</code>다.</p>
+<h2 id="source-1">1. 근거와 검토 범위</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="자료 표"><table><thead><tr>
+<th scope="col">자료</th>
+<th scope="col">확인 범위와 용도</th>
+<th scope="col">한계</th>
+</tr></thead><tbody>
+<tr><td><a href="https://docs.google.com/spreadsheets/d/1NT2Gq4OrOMlc0jRCOHL7bxVed5pUcX1STpjRwUWWzaY/edit" target="_blank" rel="noopener noreferrer">수입샘플데이타</a></td><td>시트 메타데이터, 시트1 <code>A1:FO8</code>의 171개 열·7개 데이터 행. 신고·란·규격 계층 및 금액 기록 방식 확인</td><td>전체 데이터·실제 유효 행 수·중복·합계는 검증하지 않음. 시트 격자 크기는 실제 데이터 건수가 아님</td></tr>
+<tr><td><a href="https://docs.google.com/spreadsheets/d/1NXyNy7L6FLWZoWsR9BxfeLoepzNoOh4FET-qThQkNEY/edit" target="_blank" rel="noopener noreferrer">수출입항목 비교(하비)</a></td><td>수입 탭 <code>A1:L140</code>. 관세사별 열 이름·누락·유사 항목 비교</td><td>비교표를 자동 매핑 사전으로 확정한 것은 아님</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/1lzO3t3KvyZY5drK6kgYqVIthRujMLqMR/view" target="_blank" rel="noopener noreferrer">표준화 마스터</a></td><td>엑셀 추출 텍스트. 문서에 기재된 105항목·192필드, 표준 컬럼·머지·확장안 확인</td><td>물리 시트·전 필드의 원문 일치·자동 매핑 성능을 독립 검증하지 않음</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/1By0Py6WiTRJHPcK_QaBvc8Ln86LfDjz3/view" target="_blank" rel="noopener noreferrer">수입신고서</a></td><td>같은 원본 폴더에서 존재 확인. 업무 항목 검토 시 작성요령·작성예와 함께 참조</td><td>이 브리프 작업에서 PDF 레이아웃을 시각 검증하지 않음</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/1SsKGFcrhvxhShaEpc5Dgs0dp-axM7-xk/view" target="_blank" rel="noopener noreferrer">작성요령</a>·<a href="https://drive.google.com/file/d/1uGTm0G6vmAE9kTu991kkbWWQ5y5hG-pQ/view" target="_blank" rel="noopener noreferrer">작성예</a></td><td>추출 텍스트에서 Seller·Shipper 구분, 과세가격·총과세가격 구조 확인</td><td>현행성·전체 서식 시각 검증은 미실시. GN 분류는 사용자 확인을 근거로 하며 이 PDF에서 코드표까지 검증했다고 주장하지 않음</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/1imMVhHjZlfM9RlDV4pt1TbWgbADXhtDz/view" target="_blank" rel="noopener noreferrer">SaaS 위키 목차</a></td><td>관련 도메인·아키텍처 문서와 상태 탐색</td><td>목차에 등재된 모든 문서를 검토한 것은 아님</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/108W5A8BosnYshLmwJfe5B3Mp_x5YYfoe/view" target="_blank" rel="noopener noreferrer">3-Way DB 설계서</a></td><td>신고·란·규격 분리, 관세사 매핑, 원본 추적, 리스크·수출·외환 확장안</td><td>문서 상태 <code>review</code>. 합성 표본 PASS 기록은 본 제품의 실제 자료 검증 결과가 아님</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/1c5A9GAGeS0TR4dLCWpi1VoxuNUIBpTzu/view" target="_blank" rel="noopener noreferrer">단계별 아키텍처 로드맵</a></td><td>내부 사용·공유에서 상업 SaaS로 단계적 확장하는 후보</td><td>frontmatter에 <code>status</code> 없음, <code>explored: false</code>. 위키 목차에는 <code>draft</code>로 안내됨. 일정·가격·유출 0% 같은 표현은 본 브리프의 검증된 약속으로 채택하지 않음</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/1QO6Vra7QHB4ouRgZIs_-DUun5xqTRMWx/view" target="_blank" rel="noopener noreferrer">웹·프론트엔드·DB 기준</a></td><td>요구에 따른 화면·DB 선택 기준</td><td><code>approved</code> 범위는 문서의 선택 규칙이며 본 제품의 기술 스택 승인과 다름</td></tr>
+<tr><td><a href="https://drive.google.com/file/d/1pjhXsPPXaTpM2baRLMbJKvpRhLzGVfJB/view" target="_blank" rel="noopener noreferrer">온톨로지·연결키 명세</a></td><td>향후 HS·법령·원산지·통계 연결 시 의미·코드·판본·수록 범위 검토 자료</td><td><code>draft</code>. 외부 지식 DB 연결은 초기 범위에 포함하지 않음</td></tr>
+</tbody></table></div>
+<p><code>samsung data</code>는 확인한 앞부분이 주문·판매 데이터이므로 통관 집계의 정답 표본으로 사용하지 않는다. 원본 Drive 파일은 변경하지 않았다.</p>
+<h2 id="source-2">2. PRD로 넘길 업무 세부사항</h2>
+<h3 id="source-3">금액과 건수</h3>
+<ul>
+<li>표준화 후보: 신고 총액 <code>TOT_DTY_VAL_USD/KRW</code>, 란 과세가격 <code>DTY_VAL_USD/KRW</code>. 이는 기존 마스터의 명명이며 최종 구현 필드명은 아키텍처에서 결정한다.</li>
+<li>신고 건수·란 수·규격 수는 다른 지표다. 단순 행 수를 수입건수로 표시하지 않는다.</li>
+<li>전체 과세가격을 각 HS에 재배분하거나 규격 거래금액을 과세가격으로 대체하는 규칙은 합의되지 않았다.</li>
+<li>HS 등 품목 조건이 선택되었을 때 ‘선택 품목의 란 과세가격’과 ‘해당 품목을 포함한 신고 전체 금액’ 중 무엇을 보여줄지는 명시해야 한다. 두 값을 모두 제공할 경우 이름과 합계 범위를 구분한다.</li>
+<li>기존 설계의 ‘란 우선·총계 재계산’은 원본 총액 보존·차이 표시와 충돌할 수 있다. 원본을 덮어쓰지 않고 대사할 것을 제안하며 최종 정책은 미결이다.</li>
+<li>정정·재업로드·동일 신고의 상충 값은 임의 최신값 또는 최대값으로 확정하지 않고 충돌 처리 정책을 정한다.</li>
+</ul>
+<h3 id="source-4">유상·무상</h3>
+<ul>
+<li>사용자 확정: 결제방법 <code>GN</code> → 무상, 그 외 결제방법 코드 → 유상.</li>
+<li>제안: 공백·판독 불가 값은 확인 필요. 공백 제거·대소문자 정규화, 미등록 코드 처리 정책은 PRD에서 확정.</li>
+<li>이 질문은 해결되었으므로 같은 질문을 반복하지 않는다. 미등록·누락 처리에 대해서만 필요 시 추가 확인한다.</li>
+</ul>
+<h3 id="source-5">판매자와 코드</h3>
+<ul>
+<li>사용자가 원하는 판매자는 무역거래처(Seller). 해외공급자(Shipper)는 다른 역할이다.</li>
+<li>샘플에 원본 상호와 정제 상호가 모두 있다. 정제 결과의 정확성을 검증하기 전 같은 업체로 자동 병합하지 않는다.</li>
+<li>HS 코드는 문자열로 저장하고 원본 표기도 보존하며, 앞자리 0·구분기호·유효 길이를 관리한다. HS 2·4·6·10단위 선택 지원 여부는 미결이다.</li>
+</ul>
+<h2 id="source-6">3. 초기 범위와 후속 후보</h2>
+<p><strong>초기 확정 의도:</strong> 한 엑셀 내부의 연도별 유무상·판매자별·HS별 현황 및 선택 항목별 교차 집계, 관세사별 항목명·순서 차이 대응.</p>
+<p><strong>아직 미결:</strong> 지원 엑셀 형식·다중 시트, 초기에 지원할 관세사 양식의 범위, 업로드·계정·저장 위치, 새로고침 후 유지, 팀 공유·권한, 차트·표·다운로드·분석조건 저장, 정정·추가 업로드 처리, 데이터 규모·속도, PC 외 기기 지원.</p>
+<p><strong>후속 제안:</strong> 여러 파일 동시 병합, 리스크 KPI·동일모델 비교, 수출·외환 대사, 법령·사례·FTA·무역통계 연결, OCR·AI 질의, 고객별 계정·격리·과금.</p>
+<h2 id="source-7">4. 기술 검토의 출발점</h2>
+<p>기존 위키는 내부용 브라우저 집계와 중앙 DB를 이용한 상업 SaaS를 후보로 제시한다. SheetJS·DuckDB-Wasm, PostgreSQL·Supabase, Cloudflare 등의 이름은 기존 문서의 후보이며 선택된 기술이 아니다. 제품 브리프에서는 팀 공유·보존 요구와 데이터 규모를 먼저 확인한다. 아키텍처 단계에서 실제 표본으로 실행·메모리·영속성·이관 차이를 비교하고, DB마다 같은 DDL을 수정 없이 사용할 수 있다는 가정은 검증한다.</p>
+<h2 id="source-8">5. 이어서 확인할 질문</h2>
+<ol>
+<li>연도별 통계의 기준 날짜는 신고일인가, 수리일인가?</li>
+<li>팀 공유는 프로그램·분석 파일 배포인가, 동일한 중앙 데이터 공동 조회인가?</li>
+<li>복합 집계는 지정된 주요 항목의 조합이면 충분한가, 모든 표준 항목을 직접 선택해야 하는가?</li>
+</ol>
+<p>이 질문은 초안 작성의 차단 조건이 아니다. 다음 대화에서 순서대로 확인하고 변경사항을 기록한다.</p></div></details>
+<footer class="foot">이 문서는 brief.md와 addendum.md를 바탕으로 만든 검토용 HTML입니다. 확정·제안·미결 구분을 유지하며, 미결사항은 다음 대화에서 확인합니다.</footer></article></main></div>
+<script>
+const appendix = document.querySelector('#appendix');
+document.querySelectorAll('a[href="#appendix"]').forEach(a => a.addEventListener('click', () => { appendix.open = true; }));
+if(location.hash === '#appendix') appendix.open = true;
+let appendixWasOpen;
+window.addEventListener('beforeprint', () => { appendixWasOpen = appendix.open; appendix.open = true; });
+window.addEventListener('afterprint', () => { appendix.open = appendixWasOpen; });
+</script></body></html>
